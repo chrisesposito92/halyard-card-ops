@@ -1,0 +1,18 @@
+# FICTIONAL DEMO CONTENT for a Guru interview demo.
+# Source of truth: Card Disputes and Chargebacks Policy v3, effective 2026-03-01.
+# See docs/adr/ADR-007-dispute-window-from-statement-close.md
+
+dispute_window:
+  days: 60                      # was 90 (from transaction date) before 2026-03-01
+  measured_from: statement_close_date
+partner_bank_submission:
+  bank: bramblewood_national
+  max_business_days: 5          # from the date the dispute is complete
+  transport: sftp_batch
+  cutoff_et: "15:00"            # changed from 17:00 on 2026-10-14, see issue "Bramblewood SFTP cutoff moved to 3:00 PM ET"
+provisional_credit:
+  min_amount_usd: 25
+  issue_within_business_days: 10
+  analyst_limit_usd: 2500
+fraud:
+  escalate_after_disputes_in_30_days: 3
